@@ -321,16 +321,22 @@ input[type="date"]:focus {
 }
 
 .task.done {
-  border-left-color: var(--line);
+  background: #f1fbf5;
+  border-left-color: var(--low);
 }
 
 .task.done .task-text {
-  text-decoration: line-through;
   color: var(--muted);
 }
 
-.task.done .badge {
-  opacity: 0.5;
+.badge.done {
+  color: var(--low);
+  border-color: #bfe5d0;
+  font-weight: 600;
+}
+
+.task.done .badge:not(.done) {
+  opacity: 0.6;
 }
 
 .meta {

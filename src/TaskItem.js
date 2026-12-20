@@ -88,6 +88,7 @@ export default function TaskItem({ task, today, onToggle, onUpdate, onDelete }) 
           {task.text}
         </span>
         <div className="meta">
+          {task.completed && <span className="badge done">✓ Done</span>}
           <span className={`badge ${task.priority}`}>{PRIORITY_LABEL[task.priority]}</span>
           {task.due && (
             <span className={`due ${status ?? ""}`}>{formatDue(task.due, today)}</span>
