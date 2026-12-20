@@ -1,110 +1,59 @@
 # Task Tracker
 
-A simple and intuitive task management web application built with React. Keep track of your daily tasks, mark them as completed, and manage your to-do list efficiently.
+[![CI](https://github.com/VanshikaSharma16/task-tracker-react/actions/workflows/ci.yml/badge.svg)](https://github.com/VanshikaSharma16/task-tracker-react/actions/workflows/ci.yml)
 
-🔗 **Live Demo:** https://task-tracker-react-kappa.vercel.app/
+A clean, fast to-do app built with React. Add tasks with a priority and a due date, find them again with filters and search, and undo mistakes. Everything is saved in your browser, with no sign-up.
+
+🔗 **Live demo:** https://task-tracker-react-kappa.vercel.app/
 
 ## Features
 
-- ✅ **Add Tasks** - Easily add new tasks using the input field
-- 📋 **View All Tasks** - See all your tasks in a clean, organized list
-- ✔️ **Mark as Completed** - Mark tasks as completed with a single click
-- 📊 **Task Status** - Each task displays whether it's "Pending" or "Completed"
-- 💾 **Local Storage** - Tasks are automatically saved to your browser's local storage
-- 🎨 **Modern UI** - Beautiful and responsive design with a gradient background
-- 🗑️ **Clear All** - Option to clear all tasks at once
+- **Add tasks** with Enter, each with a priority (High, Medium, Low) and an optional due date
+- **Due dates in plain words:** "Due today", "Due tomorrow", and overdue tasks highlighted in red
+- **Mark done or undone** with a checkbox, and a progress bar for the day
+- **Edit** any task inline (double-click it or use ✎); Escape cancels
+- **Delete with Undo:** deleting or clearing shows an Undo button for 6 seconds
+- **Filter** by All, Active or Completed, **search** as you type, and **sort** by newest, due date or priority
+- **Saved automatically** in localStorage, kept in step across open tabs, and safe against broken saved data
+- **Works on phones**, keyboard-friendly, and labelled for screen readers
 
-## Technologies Used
+## Tech
 
-- **React** - Frontend framework
-- **CSS3** - Styling with modern design patterns
-- **LocalStorage API** - Data persistence
+React 19 (hooks, `useReducer`) · CSS · localStorage · Jest and React Testing Library · GitHub Actions
 
-## Getting Started
+## How it's built
 
-### Prerequisites
+All the task logic lives in [`src/tasks.js`](src/tasks.js): one reducer for every change, plus helpers to filter, sort and describe due dates. It has no React in it, so it's easy to test. [`src/storage.js`](src/storage.js) loads and saves tasks, cleans up anything invalid, and moves tasks saved by the first version of the app to the new format.
 
-Make sure you have Node.js and npm installed on your system:
-- Node.js (v14 or higher)
-- npm (v6 or higher)
+```
+src/
+├── App.js         # Page layout, filters, undo
+├── TaskForm.js    # New task form
+├── TaskItem.js    # One task, with inline editing
+├── tasks.js       # Reducer, filtering, sorting, due dates
+├── storage.js     # localStorage load and save
+├── App.css
+├── App.test.js    # Tests that use the app like a person would
+└── tasks.test.js  # Tests for the logic and storage
+```
 
-### Installation
+## Run it locally
 
-1. Clone the repository:
+Requires Node.js 18 or newer.
+
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/VanshikaSharma16/task-tracker-react.git
 cd task-tracker-react
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-### Running the Application
-
-To start the development server:
-```bash
 npm start
 ```
 
-The application will open in your browser at [http://localhost:3000](http://localhost:3000).
+The app opens at http://localhost:3000.
 
-### Building for Production
+## Tests
 
-To create a production build:
 ```bash
-npm run build
+npm test
 ```
 
-This creates an optimized production build in the `build` folder.
-
-## How to Use
-
-1. **Adding a Task**: Type your task in the input field and click the "Add Task" button
-2. **Viewing Tasks**: All tasks are displayed in a list below the input field
-3. **Completing a Task**: Click the "Complete" button next to any pending task to mark it as completed
-4. **Task Status**: Each task shows its status - "(Pending)" for incomplete tasks and "(Completed)" for completed ones
-5. **Clearing Tasks**: Use the "Clear All" button to remove all tasks at once
-
-## Project Structure
-
-```
-task-tracker-react/
-├── public/
-│   ├── index.html
-│   └── ...
-├── src/
-│   ├── App.js          # Main application component
-│   ├── App.css         # Application styles
-│   └── index.js        # Entry point
-├── package.json
-└── README.md
-```
-
-## Features Overview
-
-- **Add Task Functionality**: Users can input tasks and add them to the list
-- **Task Display**: All tasks are shown with their current status
-- **Complete Task**: Tasks can be marked as completed
-- **Persistent Storage**: Tasks are saved in browser's localStorage and persist across sessions
-- **Clean UI**: Modern, responsive design that works on all screen sizes
-
-## Assignment Requirements
-
-This project fulfills all the requirements for the Full-Stack Internship Assignment:
-
-✅ Input box to type a task  
-✅ Button to add the task  
-✅ List that displays all added tasks  
-✅ Each task shows whether it is 'Pending' or 'Completed'  
-✅ Ability to mark a task as completed  
-
-## License
-
-This project is open source and available for educational purposes.
-
-## Author
-
-Created as part of a Full-Stack Internship Assignment
-# task-tracker-react
+25 tests cover adding, editing, completing, deleting with undo, filters, search, saving, and loading old or broken data. GitHub Actions runs them and a production build on every push.
